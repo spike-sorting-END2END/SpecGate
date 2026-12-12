@@ -1,0 +1,58 @@
+{
+  "vicreg_s0": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 43
+      }
+    }
+  },
+  "vicreg_s1": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 42
+      }
+    }
+  },
+  "vicreg_s2": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 45
+      }
+    }
+  },
+  "vicreg_s3": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 43
+      }
+    }
+  },
+  "vicreg_s4": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 44
+      }
+    }
+  },
+  "vicreg-noproj_s0": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 28
+      }
+    }
+  },
+  "vicreg-noproj_s1": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 31
+      }
+    }
+  },
+  "vicreg-noproj_s2": {
+    "base": {
+      "summary": {
+        "units_ge80_default": 24
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+MIT License (applies to all files except those listed under "Exceptions" below)
+
+Copyright (c) 2026 Zihan Jin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Exceptions
+----------
+The following baseline comparison files are NOT covered by the MIT licence above;
+they are licensed under the Creative Commons Attribution-NonCommercial 4.0
+International licence (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/)
+because they derive from the official LeJEPA minimal implementation
+(https://github.com/galilai-group/lejepa, CC BY-NC 4.0):
+
+  src/specgate/contrib_nc/lejepa.py                (SIGReg, LocaLeReg, LeJEPA baseline objectives)
+  scripts/cross_domain/exp_lejepa_cifar10.py       (CIFAR-10 ResNet-18 comparison using MINIMAL.md SIGReg)
+
+They are comparison baselines only; the proposed methods (SpecVar, SpecGate,
+Dual-Gram, Online Block-Power tracking) and the core `specgate` package
+(`src/specgate/losses.py`, `src/specgate/models.py`) do not depend on them and
+are released purely under the MIT licence above.
+
+See THIRD_PARTY_NOTICES.md for attributions and licences of all external
+codebases and datasets.
