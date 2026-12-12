@@ -9,10 +9,16 @@ No third-party datasets are redistributed in this repository or in our Hugging F
 
 | File | Origin | Licence |
 |---|---|---|
-| `src/specgate/contrib_nc/lejepa.py` | `SIGReg` follows `MINIMAL.md` of [galilai-group/lejepa](https://github.com/galilai-group/lejepa) (Balestriero & LeCun, 2025) | **CC BY-NC 4.0** (stays under CC BY-NC 4.0; see `LICENSE` Exceptions) |
-| `scripts/cross_domain/exp_lejepa_cifar10.py` | Uses the `MINIMAL.md` `SIGReg` baseline and online-probe protocol adapted to CIFAR-10 ResNet-18 | **CC BY-NC 4.0** (see `LICENSE` Exceptions) |
+| `src/specgate/contrib_nc/lejepa.py` | `SIGReg` copied unchanged from `MINIMAL.md` of [galilai-group/lejepa](https://github.com/galilai-group/lejepa) at commit `c293d29` (Balestriero & LeCun, 2025); numerically identical (`scripts/checks/check_official_equivalence.py`) | **CC BY-NC 4.0** (stays under CC BY-NC 4.0; see `LICENSE` Exceptions) |
+| `scripts/cross_domain/exp_lejepa_cifar10.py` | Uses the `MINIMAL.md` `SIGReg` loss unchanged. The official repository provides no CIFAR-10 script (`MINIMAL.md` is a ViT/Imagenette recipe), so the ResNet-18 pipeline, augmentations and evaluation are ours | **CC BY-NC 4.0** (see `LICENSE` Exceptions) |
 
-Our core methods (`SpecVarLoss`, `SpecGateLoss`, `DualGramBasis`, `OnlineBlockPowerBasis`, `FrobSpecLoss` in `src/specgate/losses.py`), our encoder (`SpikeEncoder`), and our implementations of VICReg, SimCLR, DINO, MoCo v3, DCL, TCR, MCR², and NMCE are written from scratch from the published papers and are released under the **MIT License**.
+Our core methods (`SpecVarLoss`, `SpecGateLoss`, `DualGramBasis`, `OnlineBlockPowerBasis`, `FrobSpecLoss` in `src/specgate/losses.py`), our encoder (`SpikeEncoder`), and our spike-domain implementations of VICReg, SimCLR, DINO, MoCo v3, DCL, TCR, MCR², and NMCE are our own code, released under the **MIT License**. The official repositories of these baselines target images with their own backbones and pipelines, so only the loss can be shared with the spike encoder. Where an official PyTorch loss exists, we checked it against ours on identical inputs (`scripts/checks/check_official_equivalence.py`):
+
+| Loss | Official code (commit) | Result |
+|---|---|---|
+| SIGReg | galilai-group/lejepa `MINIMAL.md` (`c293d29`) | identical |
+| TCR R(Z), MCR² R_c(Z, Π) | zengyi-li/NMCE-release `NMCE/loss.py` (`b60a05e`; its `eps` is our ε²) | identical |
+| VICReg | facebookresearch/vicreg `main_vicreg.py` (`4e12602`) | invariance and variance terms identical; we **average** the covariance term over views, the official code **sums** it over its two views (ours = ½ × official at V = 2) |
 
 ---
 
@@ -20,10 +26,11 @@ Our core methods (`SpecVarLoss`, `SpecGateLoss`, `DualGramBasis`, `OnlineBlockPo
 
 | Project | Role in paper | Licence & Attribution |
 |---|---|---|
-| [rominay/LeHami](https://github.com/rominay/LeHami) | Imported directly via `--lehami-repo` in `scripts/cross_domain/exp_lehami_pendulum.py` (`HamiltonianPredictor`, Savitzky–Golay `derivative.py`, `ConvEncoder`, and actuated pendulum data generator/split manifests) | **Apache License 2.0**. Required `NOTICE`: *"LeHami: Symplectic Latent Dynamics Toward Long-Horizon Rollouts in World Models. Copyright 2026 Romina Yalovetzky, Randall Balestriero, and Yann LeCun. This product includes software developed by the authors above. If you use this code, please cite the accompanying paper."* |
-| [lucas-maes/le-wm](https://github.com/lucas-maes/le-wm) (`third_party/leworldmodel`) | Imported via `--lehami-repo` (`MLP`, `Embedder`, `SIGReg`) for the LeHami world-model comparison | **MIT License**, Copyright (c) 2026 Lucas Maes |
-| [ankitvishnu23/CEED](https://github.com/ankitvishnu23/CEED) | Reference for the 400-unit IBL spike-sorting benchmark protocol | **MIT License**, Copyright (c) 2023 ankitvishnu23 |
-| [zengyi-li/NMCE-release](https://github.com/zengyi-li/NMCE-release) | Reference for TCR / MCR² / NMCE coding-rate baselines | **MIT License**, Copyright (c) 2021 zengyi-li |
+| [rominay/LeHami](https://github.com/rominay/LeHami) (commit `f90a3b1`) | Imported unchanged via `--lehami-repo` in `scripts/cross_domain/exp_lehami_pendulum.py` (`HamiltonianPredictor`, `derivative.py`, `ConvEncoder`, actuated pendulum data generator and split manifests). The training loop, the parameter-matched MLP predictor and the evaluation are ours, not the official `lehami/training/train.py`; our runs use 25 epochs, batch 128 and learning rate 2e-4 (official configuration: 35 epochs, batch 32, learning rate 5e-5) | **Apache License 2.0**. Required `NOTICE`: *"LeHami: Symplectic Latent Dynamics Toward Long-Horizon Rollouts in World Models. Copyright 2026 Romina Yalovetzky, Randall Balestriero, and Yann LeCun. This product includes software developed by the authors above. If you use this code, please cite the accompanying paper."* |
+| [lucas-maes/le-wm](https://github.com/lucas-maes/le-wm) (`third_party/leworldmodel`, commit `8edfeb3`) | Imported via `--lehami-repo` (`MLP`, `Embedder`, `SIGReg`) for the LeHami world-model comparison | **MIT License**, Copyright (c) 2026 Lucas Maes |
+| [ankitvishnu23/CEED](https://github.com/ankitvishnu23/CEED) (commit `6fe6f63`) | Reference for the 400-unit IBL spike-sorting benchmark protocol | **MIT License**, Copyright (c) 2023 ankitvishnu23 |
+| [zengyi-li/NMCE-release](https://github.com/zengyi-li/NMCE-release) (commit `b60a05e`) | Reference for TCR / MCR² / NMCE coding-rate baselines; loaded only by `scripts/checks/check_official_equivalence.py` | **MIT License**, Copyright (c) 2021 zengyi-li |
+| [facebookresearch/vicreg](https://github.com/facebookresearch/vicreg) (commit `4e12602`) | Loaded only by `scripts/checks/check_official_equivalence.py` to compare the VICReg loss | **MIT License**, Copyright (c) Facebook, Inc. and its affiliates |
 | [MEArec](https://github.com/SpikeInterface/MEArec) | Biophysical simulator used to generate the synthetic Neuropixels recording | **GPL-3.0** (simulator tool only; synthetic simulation outputs generated by us are released under CC-BY-4.0) |
 
 > **Note on HuiduRep (AGPL-3.0):** HuiduRep is **not** used in this paper and zero code or embeddings from HuiduRep are included in this repository or on Hugging Face.
@@ -35,6 +42,6 @@ Our core methods (`SpecVarLoss`, `SpecGateLoss`, `DualGramBasis`, `OnlineBlockPo
 | Dataset | Licence | How to obtain |
 |---|---|---|
 | **IBL 400-unit benchmark** (CEED NeurIPS 2023 subset of International Brain Laboratory Neuropixels data) | Raw IBL data: **CC-BY 4.0**; CEED extracted benchmark hosted by CEED authors without explicit re-hosting permission | Download directly from the official CEED storage link (`https://uchicago.box.com/v/CEED-data-storage`) and cite: International Brain Laboratory et al., *Nature* 645, 177–191 (2025), doi:10.1038/s41586-025-09235-0; Vishnubhotla et al., NeurIPS 2023. Our trained encoder checkpoints on IBL are released on Hugging Face with full IBL attribution. |
-| **CIFAR-10** | Public academic benchmark (Krizhevsky, 2009); not redistributed here | Auto-downloaded via `torchvision.datasets.CIFAR10(download=True)` |
+| **CIFAR-10** | Public academic benchmark (Krizhevsky, 2009); not redistributed here | Download once with `torchvision.datasets.CIFAR10(root=DATA_DIR, download=True)` and pass `--data-dir DATA_DIR` |
 | **LeHami Actuated Pendulum** (`pendulum_swingup.h5`) | Generator & split manifests under **Apache-2.0** (`rominay/LeHami`); not redistributed here | Clone `https://github.com/rominay/LeHami` and run `bash lehami/data/prepare_actuated_data.sh` (~1 min on CPU, deterministic `--seed 42`) |
 | **Simulated drifting Neuropixels recording** (`sim/drifting`) | **CC-BY 4.0** (synthetic recording generated by us with MEArec) | Available in [Zihan-Zoe/spikessl](https://huggingface.co/datasets/Zihan-Zoe/spikessl) (and mirrored in [Zihan-Zoe/SpecGate](https://huggingface.co/datasets/Zihan-Zoe/SpecGate)) |

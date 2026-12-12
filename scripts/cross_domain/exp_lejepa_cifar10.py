@@ -7,6 +7,10 @@ architecture, and training setup derive from the official LeJEPA minimal impleme
 (https://github.com/galilai-group/lejepa, Balestriero & LeCun 2025, CC BY-NC 4.0).
 Non-commercial use only.
 
+Provenance: `MinimalSIGReg` is the SIGReg block of MINIMAL.md (commit c293d29) copied unchanged.
+The official repository has no CIFAR-10 script (MINIMAL.md is a ViT/Imagenette recipe), so the
+ResNet-18 pipeline, GPU augmentations and evaluation below are ours.
+
 Benchmarks four 1-line anti-collapse regularisers on the exact same CIFAR-10 ResNet-18
 + 3-layer BN MLP projector (512 -> 2048 -> 2048 -> 128) + 4 symmetric augmented views:
   - sigreg   : MINIMAL.md SIGReg (knots=17, num_proj=256, lamb=0.05)
@@ -14,7 +18,8 @@ Benchmarks four 1-line anti-collapse regularisers on the exact same CIFAR-10 Res
   - specvar  : unweighted spectral variance hinge (mu=1.0, no L_cov)
   - specgate : relative-R^2 spectral gate (no warmup, no L_cov)
 
-Data: Download CIFAR-10 automatically via torchvision (`--data-dir`) or place
+Data: the script does not download CIFAR-10. Either run
+`torchvision.datasets.CIFAR10(root=DATA_DIR, download=True)` once, or place
 `cifar-10-python.tar.gz` from https://www.cs.toronto.edu/~kriz/cifar.html in `--data-dir`.
 """
 from __future__ import annotations

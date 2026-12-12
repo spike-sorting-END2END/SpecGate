@@ -6,7 +6,7 @@ Coding-rate objectives under the controlled comparison (Table tab:mcr2):
           soft cluster memberships (Sinkhorn-Knopp) + coding-rate reduction
 
 All three share the exact SpikeEncoder, 3-layer projector, views, data, batch size (256), epochs (30),
-and AdamW + cosine optimiser of train.py / scripts/ibl/train_ibl.py.
+and AdamW + cosine optimiser of src/specgate/train.py.
 
 Usage:
   # Train one run on simulation (LV views = weak)
@@ -459,14 +459,14 @@ def eval_sim_run(run_path: Path, wf, xy, mask, y, L, rand_mask, device):
     enc, cfg = load_encoder(str(run_path / "encoder.pt"), device)
     h = np.asarray(embed(enc, wf, xy, mask, device), dtype=np.float64)
 
-    # 1. Linear probe (exact exp_linear_probe.py protocol: raw h, random 50/50 split)
+    # 1. Linear probe (raw h, random 50/50 split)
     H_std = StandardScaler().fit_transform(h)
     probe_acc = float(LogisticRegression(max_iter=3000).fit(H_std[rand_mask], y[rand_mask]).score(H_std[~rand_mask], y[~rand_mask]))
 
     # 2. PCA-10 standardised (clustering space)
     Ep = std_pca(h)
 
-    # 3. HDBSCAN default (K unknown) on h alone and +loc (fixed s_L = 5 um, exact loc_fixed_scale.py)
+    # 3. HDBSCAN default (K unknown) on h alone and +loc (fixed s_L = 5 um)
     Lc = L - L.mean(0)
     sE = knn_scale(Ep)
     X_loc = np.concatenate([Ep / sE, Lc / 5.0], axis=1)

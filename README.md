@@ -87,13 +87,23 @@ reg_only = SpecGateLoss(include_invariance=False)(z, n_global=2)
 
 ### 3. One-Line Cross-Domain Transfer (Section 5.4)
 
-- **CIFAR-10 Image SSL** (official `galilai-group/lejepa` ResNet-18, 200 ep): `SpecGate` leads online probe (**87.49%** vs 87.28% SIGReg / 86.32% VICReg), frozen 20-NN (**85.78%** across all 5 checkpoints), and k-means (**56.5%** / **64.4%**).
-- **Actuated Pendulum World Model** (official `rominay/LeHami`, 60-step rollout): on Clean, `SpecGate` + Hamiltonian beats official SIGReg at every horizon (angle MAE reduced 16–20%, spread@60 = **0.98**); on Noisy-TV, `SpecGate` filters i.i.d. snow (ρ ≡ 0) and improves 60-step rollout R² (**-0.372** vs **-1.091** SIGReg).
+- **CIFAR-10 Image SSL** (official `galilai-group/lejepa` SIGReg loss in our ResNet-18 pipeline, 200 ep): `SpecGate` leads online probe (**87.49%** vs 87.28% SIGReg / 86.32% VICReg), frozen 20-NN (**85.78%** across all 5 checkpoints), and k-means (**56.5%** / **64.4%**).
+- **Actuated Pendulum World Model** (official `rominay/LeHami` modules, our training loop, 60-step rollout): on Clean, `SpecGate` + Hamiltonian beats official SIGReg at every horizon (angle MAE reduced 16–20%, spread@60 = **0.98**); on Noisy-TV, `SpecGate` filters i.i.d. snow (ρ ≡ 0) and improves 60-step rollout R² (**-0.372** vs **-1.091** SIGReg).
 
 ### 4. Supporting Analyses
 
 - **IBL union** (`results/ibl_union.json`, `scripts/experiments/ibl_union.py`): of the 400 IBL units, 66 are recovered by any Table 1 objective; `SpecGate` recovers 59.7 (90%) against 50.7 (77%) for VICReg, more than the union of all 19 baseline runs (58), including 6–8 units per seed that no baseline run recovers.
 - **Projector ablation** (`results/projector_ablation.json`, `scripts/experiments/agg_projector_ablation.py`; Appendix Table `tab:proj_k_sweep`, seed 0): without a projector VICReg loses up to 20 units on the simulation and `SpecGate` at most 5; on IBL (K − 1 > d<sub>h</sub>) both lose more than 20, and widening *h* to d<sub>h</sub> = 512 recovers 15 for `SpecGate` (34 → 49) and 6 for VICReg (24 → 30).
+
+### 5. Code Provenance
+
+In both cross-domain settings only the anti-collapse term differs between runs.
+
+- **CIFAR-10:** the `SIGReg` loss is copied unchanged from `galilai-group/lejepa` `MINIMAL.md` (commit `c293d29`). The official repository has no CIFAR-10 script (`MINIMAL.md` is a ViT/Imagenette recipe), so the ResNet-18 pipeline, augmentations and evaluation are ours.
+- **LeHami:** `ConvEncoder`, `HamiltonianPredictor`, the finite-difference momentum and `SIGReg` are imported unchanged from `rominay/LeHami` (commit `f90a3b1`); the training loop and evaluation are ours (25 epochs, batch 128, learning rate 2e-4; the official configuration uses 35 epochs, batch 32, learning rate 5e-5).
+- **Spike-domain baselines:** our own implementations. `scripts/checks/check_official_equivalence.py` compares them with the official loss code on identical inputs: SIGReg (lejepa), TCR and MCR² (NMCE-release) are identical; VICReg (facebookresearch/vicreg) is identical except that we average the covariance term over views while the official code sums it over its two views (ours = ½ × official at V = 2).
+
+Pinned commits and licences of all upstream code are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Baseline checkpoints trained in the companion benchmark (VICReg / SIGReg / SimCLR on IBL and the simulation) live in [`Zihan-Zoe/spikessl`](https://huggingface.co/datasets/Zihan-Zoe/spikessl) (`runs/ibl_runs`, `runs_nc/ibl_runs`, `runs/runs`).
 
@@ -115,6 +125,7 @@ SpecGate/
 │   │   ├── exp_lejepa_cifar10.py  # CC BY-NC 4.0 (CIFAR-10 ResNet-18 comparison)
 │   │   └── exp_lehami_pendulum.py # MIT (imports official rominay/LeHami via --lehami-repo)
 │   ├── figures/             # Scripts regenerating every PDF figure in the paper
+│   ├── checks/              # Numerical equivalence of our baseline losses vs official code
 │   └── upload_hf.py         # License-aware Hugging Face uploader
 ├── results/                 # Verified JSON summaries & cross-domain logs (~1.5 MB)
 ├── figures/                 # All 16 final PDF figures from the paper
@@ -177,9 +188,9 @@ To strictly comply with upstream licences, **no third-party datasets are redistr
 2. **Real IBL 400-Unit Benchmark (`data/ibl/`):**
    Download from the CEED dataset release (Vishnubhotla et al., NeurIPS 2023; built on International Brain Laboratory Neuropixels recordings, CC BY 4.0) and convert using the preprocessing utilities in `spikessl`.
 3. **CIFAR-10 (`data/cifar10/`):**
-   Download via `torchvision.datasets.CIFAR10` or https://www.cs.toronto.edu/~kriz/cifar.html.
+   Download once with `torchvision.datasets.CIFAR10(root="data/cifar10", download=True)` or from https://www.cs.toronto.edu/~kriz/cifar.html, then pass `--data-dir data/cifar10`.
 4. **Actuated Pendulum (`pendulum_swingup.h5`):**
-   Clone https://github.com/rominay/LeHami (`git clone --recursive`, Apache-2.0) and run its `prepare_actuated_data.sh` script, then pass `--lehami-repo` and `--data` to `scripts/cross_domain/exp_lehami_pendulum.py`.
+   Clone https://github.com/rominay/LeHami (`git clone --recursive`, Apache-2.0, commit `f90a3b1`), install its dependencies following its README (its `builders.py` imports `stable_pretraining`), and run its `prepare_actuated_data.sh` script, then pass `--lehami-repo` and `--data` to `scripts/cross_domain/exp_lehami_pendulum.py`.
 
 ---
 

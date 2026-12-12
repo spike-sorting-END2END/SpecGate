@@ -29,7 +29,7 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts" / "experiments"))
-import evaluate as ev  # noqa: E402
+from specgate import evaluate as ev  # noqa: E402
 from specgate.evaluate import collect_views, embed, knn_accuracy  # noqa: E402
 from specgate.data import SpikeCache, EvalSpikeDataset  # noqa: E402
 from specgate.train import load_encoder  # noqa: E402

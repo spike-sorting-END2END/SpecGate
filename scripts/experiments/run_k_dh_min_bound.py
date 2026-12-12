@@ -33,7 +33,7 @@ from sklearn.linear_model import LogisticRegression
 from torch.utils.data import DataLoader
 
 ROOT = Path(__file__).resolve().parents[2]
-PY = str(ROOT / "python")
+PY = sys.executable
 SCRIPT = str(Path(__file__).resolve())
 for p in (ROOT / "src", ROOT / "scripts" / "experiments"):
     sys.path.insert(0, str(p))
