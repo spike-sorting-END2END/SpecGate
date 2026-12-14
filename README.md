@@ -2,6 +2,7 @@
 
 Official code and reproducibility repository for **"Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-K Self-Supervised Clustering"**.
 
+- **Paper:** [Original PDF](https://huggingface.co/datasets/Zihan-Zoe/SpecGate/blob/main/paper/specgate_preprint.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.spectral-anticollapse-self-supervised-clustering)
 - **Code (GitHub):** https://github.com/spike-sorting-END2END/SpecGate
 - **Artifacts, Checkpoints & Results (Hugging Face):** https://huggingface.co/datasets/Zihan-Zoe/SpecGate
 - **Related Benchmark Release (`spikessl`):** https://github.com/spike-sorting-END2END/spikessl · https://huggingface.co/datasets/Zihan-Zoe/spikessl
@@ -204,16 +205,14 @@ To strictly comply with upstream licences, **no third-party datasets are redistr
 
 ## Citation
 
-If you use SpecGate, please cite the [Zenodo preprint](https://doi.org/10.5281/zenodo.25184077).
+If you use SpecGate, please cite the [alphaXiv preprint](https://www.alphaxiv.org/abs/2612.spectral-anticollapse-self-supervised-clustering).
 
 ```bibtex
-@misc{jin2026specgate,
-  author    = {Jin, Zihan and Ye, Dongze and Li, Shawn and Zhao, Yue and Song, Dong},
-  title     = {Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-{K} Self-Supervised Clustering},
-  year      = {2026},
-  publisher = {Zenodo},
-  note      = {Preprint},
-  doi       = {10.5281/zenodo.25184077},
-  url       = {https://doi.org/10.5281/zenodo.25184077}
+@misc{2612.spectral-anticollapse-self-supervised-clustering,
+      title={Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-K Self-Supervised Clustering},
+      author={Zihan Jin and Dongze Ye and Shawn Li and Yue Zhao and Dong Song},
+      year={2026},
+      publisher={alphaXiv},
+      url={https://www.alphaxiv.org/abs/2612.spectral-anticollapse-self-supervised-clustering},
 }
 ```
