@@ -2,6 +2,7 @@
 
 Official code and reproducibility repository for **"Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-K Self-Supervised Clustering"**.
 
+- **Paper (Zenodo preprint):** https://doi.org/10.5281/zenodo.25184077
 - **Code (GitHub):** https://github.com/spike-sorting-END2END/SpecGate
 - **Artifacts, Checkpoints & Results (Hugging Face):** https://huggingface.co/datasets/Zihan-Zoe/SpecGate
 - **Related Benchmark Release (`spikessl`):** https://github.com/spike-sorting-END2END/spikessl · https://huggingface.co/datasets/Zihan-Zoe/spikessl
@@ -204,11 +205,16 @@ To strictly comply with upstream licences, **no third-party datasets are redistr
 
 ## Citation
 
+If you use SpecGate, please cite the [Zenodo preprint](https://doi.org/10.5281/zenodo.25184077).
+
 ```bibtex
 @misc{jin2026specgate,
-  title     = {Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-$K$ Self-Supervised Clustering},
-  author    = {Jin, Zihan},
+  author    = {Jin, Zihan and Ye, Dongze and Li, Shawn and Zhao, Yue and Song, Dong},
+  title     = {Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-{K} Self-Supervised Clustering},
   year      = {2026},
-  note      = {Preprint}
+  publisher = {Zenodo},
+  note      = {Preprint},
+  doi       = {10.5281/zenodo.25184077},
+  url       = {https://doi.org/10.5281/zenodo.25184077}
 }
 ```
