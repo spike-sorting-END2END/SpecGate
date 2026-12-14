@@ -2,7 +2,6 @@
 
 Official code and reproducibility repository for **"Don't Fill Every Dimension: Spectral Anisotropic Anti-Collapse for Unknown-K Self-Supervised Clustering"**.
 
-- **Paper (Zenodo preprint):** https://doi.org/10.5281/zenodo.25184077
 - **Code (GitHub):** https://github.com/spike-sorting-END2END/SpecGate
 - **Artifacts, Checkpoints & Results (Hugging Face):** https://huggingface.co/datasets/Zihan-Zoe/SpecGate
 - **Related Benchmark Release (`spikessl`):** https://github.com/spike-sorting-END2END/spikessl · https://huggingface.co/datasets/Zihan-Zoe/spikessl
